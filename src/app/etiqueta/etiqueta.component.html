@@ -1,0 +1,85 @@
+<div class="etiqueta-container">
+  <h2>INSERTE ACÁ EL CÓDIGO DEL PRODUCTO INTERMEDIO</h2>
+
+  <br>
+
+
+    <div class="buscador">
+    <input type="text" [(ngModel)]="codigo" placeholder="Ingrese código" />
+    <button (click)="buscarProducto()">Buscar</button>
+    </div>
+
+    <div class="etiqueta-container">
+    <div class="input-wrapper">
+      <input type="text" [(ngModel)]="codigo" placeholder="Ingrese código"  />
+    </div>
+
+    <div *ngIf="producto" class="etiqueta-producto">
+    <h3>{{ producto?.nombreSustancia }}</h3>
+   <p><strong>Fabricante:</strong> {{ producto?.fabricante }}</p>
+   <p><strong>Lote:</strong> {{ producto?.lote }}</p>
+   <p><strong>Cantidad:</strong> {{ producto?.cantidad }}</p>
+
+    <h3>Pictogramas</h3>
+    <div class="pictogramas">
+    <img *ngFor="let pic of producto.pictogramas"
+         [src]="'http://localhost:3000/pictogramas/' + pic + '.png'"
+         [alt]="pic" />
+   </div>
+
+    <h3>Indicaciones</h3>
+      <p>{{ producto?.indicaciones }}</p>
+
+    <h3>Consejos</h3>
+    <p>{{ producto?.consejos }}</p>
+  </div>
+
+
+
+  </div>
+  <div class="etiqueta-producto">
+    <div class="row">
+      <div class="col">
+        <strong>Código:</strong> {{ codigo || '---' }}
+      </div>
+      <div class="col">
+        <strong>Color:</strong> {{ color }}
+      </div>
+    </div>
+
+    <h3>Identificación de la sustancia</h3>
+    <p>{{ nombreSustancia }}</p>
+
+    <h3>Elementos de protección personal</h3>
+    <div class="proteccion">
+      <div>Respiratoria: No aplica</div>
+      <div>Dérmica (manos): 🖐</div>
+      <div>Ocular/Facial: 😷</div>
+      <div>Corporal: No aplica</div>
+    </div>
+
+    <h3>Indicaciones de peligro:</h3>
+    <p>{{ indicaciones }}</p>
+
+    <h3>Consejos de prudencia:</h3>
+    <p>{{ consejos }}</p>
+
+    <table>
+      <tr>
+        <th>Palabra de advertencia</th>
+        <th>Datos del fabricante</th>
+        <th>LOTE</th>
+        <th>CANTIDAD</th>
+      </tr>
+      <tr>
+        <td>NO APLICA</td>
+        <td>{{ fabricante }}</td>
+        <td>{{ lote || '---' }}</td>
+        <td>{{ cantidad || '---' }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <button (click)="imprimirEtiqueta()">🖨 Imprimir</button>
+</div>
+
