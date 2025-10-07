@@ -1,68 +1,59 @@
 <div class="etiqueta-container">
   <h2>INSERTE ACÁ EL CÓDIGO DEL PRODUCTO INTERMEDIO</h2>
 
-  <br>
-
-
     <div class="buscador">
     <input type="text" [(ngModel)]="codigo" placeholder="Ingrese código" />
     <button (click)="buscarProducto()">Buscar</button>
     </div>
 
-    <div class="etiqueta-container">
-    <div class="input-wrapper">
-      <input type="text" [(ngModel)]="codigo" placeholder="Ingrese código"  />
+    <div class="eticon">
+        <div class="input-wrapper">
+        <input type="text" [(ngModel)]="codigo" placeholder="Ingrese código"  />
+        </div>
     </div>
 
-    <div *ngIf="producto" class="etiqueta-producto">
-    <h3>{{ producto?.nombreSustancia }}</h3>
-   <p><strong>Fabricante:</strong> {{ producto?.fabricante }}</p>
-   <p><strong>Lote:</strong> {{ producto?.lote }}</p>
-   <p><strong>Cantidad:</strong> {{ producto?.cantidad }}</p>
-
-    <h3>Pictogramas</h3>
-    <div class="pictogramas">
-    <img *ngFor="let pic of producto.pictogramas"
-         [src]="'http://localhost:3000/pictogramas/' + pic + '.png'"
-         [alt]="pic" />
-   </div>
-
-    <h3>Indicaciones</h3>
-      <p>{{ producto?.indicaciones }}</p>
-
-    <h3>Consejos</h3>
-    <p>{{ producto?.consejos }}</p>
-  </div>
-
-
-
-  </div>
-  <div class="etiqueta-producto">
+   <div class="etiqueta-producto">
     <div class="row">
+      <div class="encabezado">
+      <img
+        src="data:image/jpeg;base64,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"
+        alt="Logo"
+        class="logo-etiqueta"
+      />
       <div class="col">
         <strong>Código:</strong> {{ codigo || '---' }}
       </div>
       <div class="col">
-        <strong>Color:</strong> {{ color }}
+        <strong>Color:</strong> {{ producto?.color }}
       </div>
     </div>
 
     <h3>Identificación de la sustancia</h3>
-    <p>{{ nombreSustancia }}</p>
+    <p>{{ producto?.nombreSustancia }}</p>
 
     <h3>Elementos de protección personal</h3>
     <div class="proteccion">
-      <div>Respiratoria: No aplica</div>
-      <div>Dérmica (manos): 🖐</div>
-      <div>Ocular/Facial: 😷</div>
-      <div>Corporal: No aplica</div>
-    </div>
+      <img *ngFor="let pic of producto?.proteccion"
+         [src]="'http://localhost:3000/proteccion/' + pic + '.png'"
+         [alt]="pic" />
 
-    <h3>Indicaciones de peligro:</h3>
-    <p>{{ indicaciones }}</p>
+      </div>
 
-    <h3>Consejos de prudencia:</h3>
-    <p>{{ consejos }}</p>
+
+      <h3>Pictogramas</h3>
+    <div class="pictogramas">
+    <img *ngFor="let pic of producto?.pictogramas"
+         [src]="'http://localhost:3000/pictogramas/' + pic + '.png'"
+         [alt]="pic" />
+   </div>
+
+     <div class="col">
+      <h4>Indicaciones de peligro: {{producto?.indicaciones}}</h4>
+     </div>
+
+      <div class="col">
+       <h4>Consejos de prudencia: {{producto?.consejos}}</h4>
+      </div>
 
     <table>
       <tr>
@@ -73,13 +64,18 @@
       </tr>
       <tr>
         <td>NO APLICA</td>
-        <td>{{ fabricante }}</td>
-        <td>{{ lote || '---' }}</td>
-        <td>{{ cantidad || '---' }}</td>
+        <td>{{ producto?.fabricante }}</td>
+        <td>{{ producto?.lote  }}</td>
+        <td>{{ producto?.cantidad || '---' }}</td>
       </tr>
     </table>
-  </div>
+   </div>
 
-  <button (click)="imprimirEtiqueta()">🖨 Imprimir</button>
 </div>
+
+    <button (click)="imprimirEtiqueta()"> Imprimir</button>
+
+</div>
+
+
 

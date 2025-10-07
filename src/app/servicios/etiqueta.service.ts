@@ -5,6 +5,8 @@ import { Observable } from 'rxjs';
 
 export interface Producto {
   codigo: string;
+  color: string;
+  proteccion: string[],
   nombreSustancia: string;
   fabricante: string;
   lote: string;

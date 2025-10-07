@@ -20,7 +20,6 @@ export class EtiquetaComponent {
     fabricante: string = '';
     lote: string = '';
     cantidad: string = '';
-
     producto?:Producto;
 
   constructor(private EtiquetaService: EtiquetaService) {}
