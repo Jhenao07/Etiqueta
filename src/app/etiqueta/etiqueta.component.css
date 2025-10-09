@@ -1,3 +1,29 @@
+.loader-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px;
+}
+.loader-dots span {
+  width: 12px;
+  height: 12px;
+  background: #fc8600;
+  border-radius: 50%;
+  animation: bounce 0.6s infinite alternate;
+}
+.loader-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.loader-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes bounce {
+  to {
+    transform: translateY(-10px);
+    opacity: 0.6;
+  }
+}
+
 
 
 input {
@@ -22,6 +48,12 @@ h2{
     color:#c87e29
 }
 
+.No-encontrado{
+  color: rgb(255, 123, 0);
+  font-weight: bold;
+  margin-top: 20px;
+  text-align: center;
+}
 .etiqueta-producto {
   border: 2px solid #ccc;
   border-radius: 12px;
