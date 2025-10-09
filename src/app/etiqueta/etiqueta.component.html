@@ -6,15 +6,12 @@
     <input type="text" [(ngModel)]="codigo" placeholder="Ingrese código" />
     <button (click)="buscarProducto()">Buscar</button>
     </div>
-
-
-
-    <div class="eticon">
+    <!-- <div class="eticon">
         <div class="input-wrapper">
         <input type="text" [(ngModel)]="codigo" placeholder="Ingrese código"  />
         </div>
-    </div>
-  @if (spinner){
+    </div> -->
+  @if (spinner()){
 
   <div class="loader-dots">
     <span></span><span></span><span></span>
@@ -22,31 +19,31 @@
 
   }@else{
       <div class="No-encontrado">
-        {{ error }}
+        {{ error() }}
       </div>
 
   <div id="etiqueta-producto" class="etiqueta-producto">
           <div class="row">
             <div class="encabezado">
             <img
-              src="https://3l5btwx64e.execute-api.us-east-1.amazonaws.com/app-nuvantech/assets/images/logos/nuvant_logo.svg"
+              src="./assets/nuvant-logo.png"
               alt="Logo"
               class="logo-etiqueta"
             />
             <div class="col">
-              <strong>Código:</strong> {{ codigo || '---' }}
+              <strong>Código:</strong> {{ codigo() || '---' }}
             </div>
             <div class="col">
-              <strong>Color:</strong> {{ producto?.color }}
+              <strong>Color:</strong> {{ producto()?.color }}
             </div>
           </div>
 
           <h3>Identificación de la sustancia</h3>
-          <p>{{ producto?.nombreSustancia }}</p>
+          <p>{{ producto()?.nombreSustancia }}</p>
 
           <h3>Elementos de protección personal</h3>
           <div class="proteccion">
-            @for (pic of producto?.proteccion; track $index) {
+            @for (pic of producto()?.proteccion; track $index) {
               <img
               [src]="'http://localhost:3000/proteccion/' + pic + '.png'"
               [alt]="pic" />
@@ -56,7 +53,7 @@
 
           <h3>Pictogramas</h3>
           <div class="pictogramas">
-              @for (pic of producto?.pictogramas; track $index) {
+              @for (pic of producto()?.pictogramas; track $index) {
                 <img
                 [src]="'http://localhost:3000/pictogramas/' + pic + '.png'"
                 [alt]="pic" />
@@ -64,11 +61,11 @@
           </div>
 
         <div class="col">
-          <h4>Indicaciones de peligro: {{producto?.indicaciones}}</h4>
+          <h4>Indicaciones de peligro: {{producto()?.indicaciones}}</h4>
         </div>
 
         <div class="col">
-          <h4>Consejos de prudencia: {{producto?.consejos}}</h4>
+          <h4>Consejos de prudencia: {{producto()?.consejos}}</h4>
         </div>
 
         <table>
@@ -80,9 +77,9 @@
           </tr>
           <tr>
             <td>NO APLICA</td>
-            <td>{{ producto?.fabricante }}</td>
-            <td>{{ producto?.lote  }}</td>
-            <td>{{ producto?.cantidad || '---' }}</td>
+            <td>{{ producto()?.fabricante }}</td>
+            <td>{{ producto()?.lote }}</td>
+            <td>{{ producto()?.cantidad || '---' }}</td>
           </tr>
         </table>
         </div>
