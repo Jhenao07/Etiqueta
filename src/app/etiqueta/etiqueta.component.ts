@@ -1,9 +1,8 @@
-import { LoadConfigFile } from './../../../node_modules/rollup/dist/loadConfigFile.d';
-import { EtiquetaService } from './../servicios/etiqueta.service';
+import { EtiquetaService } from './services/etiqueta.service';
 import { Component, signal } from '@angular/core';
-import { Producto } from '../servicios/etiqueta.service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { labelProduct, storageColor, hazards } from './interface/labelProduct.interface';
 
 @Component({
   selector: 'app-etiqueta',
@@ -13,25 +12,28 @@ import { CommonModule } from '@angular/common';
 
 })
 export class EtiquetaComponent {
-    codigo = signal ('');
-    producto = signal<Producto | undefined>(undefined);
+    codeProduct = signal ('');
+    labelProduct = signal<labelProduct | undefined>(undefined);
+    storageColor = signal<storageColor | undefined>(undefined);
+    hazards = signal<hazards | undefined>(undefined);
     spinner = signal(false);
     error = signal('');
+
 
 
   constructor(private EtiquetaService: EtiquetaService) {}
 
     buscarProducto() {
       this.spinner.set (true);
-      if (!this.codigo) return;
+      if (!this.codeProduct) return;
 
         this.error.set ('');
-        this.producto.set (undefined);
+        this.labelProduct.set (undefined);
 
         setTimeout(() => {
-          this.EtiquetaService.buscarPorCodigo(this.codigo()).subscribe({
+          this.EtiquetaService.buscarPorCodigo(this.codeProduct()).subscribe({
             next: (data) => {
-              this.producto.set (data);
+              this.labelProduct.set (data);
               this.spinner.set (false);
          },
             error: (err) => {
@@ -40,7 +42,7 @@ export class EtiquetaComponent {
               this.spinner.set (false);
             }
           });
-        }, 1000);
+        });
     }
 
 

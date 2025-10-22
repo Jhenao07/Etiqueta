@@ -3,14 +3,10 @@
   <h2>INSERTE ACÁ EL CÓDIGO DEL PRODUCTO INTERMEDIO</h2>
 
     <div class="buscador">
-    <input type="text" [(ngModel)]="codigo" placeholder="Ingrese código" />
+    <input type="text" [(ngModel)]="codeProduct" placeholder="Ingrese código" />
     <button (click)="buscarProducto()">Buscar</button>
     </div>
-    <!-- <div class="eticon">
-        <div class="input-wrapper">
-        <input type="text" [(ngModel)]="codigo" placeholder="Ingrese código"  />
-        </div>
-    </div> -->
+
   @if (spinner()){
 
   <div class="loader-dots">
@@ -31,55 +27,42 @@
               class="logo-etiqueta"
             />
             <div class="col">
-              <strong>Código:</strong> {{ codigo() || '---' }}
+              <strong>Código:</strong> {{ codeProduct() || '---' }}
             </div>
             <div class="col">
-              <strong>Color:</strong> {{ producto()?.color }}
+              <strong>Color:</strong> {{ storageColor() || '---' }}
             </div>
           </div>
 
           <h3>Identificación de la sustancia</h3>
-          <p>{{ producto()?.nombreSustancia }}</p>
-
-          <h3>Elementos de protección personal</h3>
+          <p>{{ labelProduct()?.nameProduct }}</p>
+           <h3>Elementos de protección personal</h3>
           <div class="proteccion">
-            @for (pic of producto()?.proteccion; track $index) {
-              <img
-              [src]="'http://localhost:3000/proteccion/' + pic + '.png'"
-              [alt]="pic" />
-            }
           </div>
-
-
           <h3>Pictogramas</h3>
           <div class="pictogramas">
-              @for (pic of producto()?.pictogramas; track $index) {
-                <img
-                [src]="'http://localhost:3000/pictogramas/' + pic + '.png'"
-                [alt]="pic" />
-              }
+
           </div>
 
         <div class="col">
-          <h4>Indicaciones de peligro: {{producto()?.indicaciones}}</h4>
+          <h4>Indicaciones de peligro:</h4>
+          <p>{{labelProduct()?.hazardPhrase}}</p>
         </div>
 
         <div class="col">
-          <h4>Consejos de prudencia: {{producto()?.consejos}}</h4>
+          <h4>Consejos de prudencia</h4>
+          <p>{{ labelProduct()?.representativePhrase }}</p>
         </div>
 
         <table>
           <tr>
-            <th>Palabra de advertencia</th>
-            <th>Datos del fabricante</th>
+            <th>Palabra de advertencia: {{labelProduct()?.warningPhrase || ('---')}}</th>
+            <th>Datos del fabricante: {{labelProduct()?.manufacturer }}</th>
             <th>LOTE</th>
             <th>CANTIDAD</th>
           </tr>
           <tr>
-            <td>NO APLICA</td>
-            <td>{{ producto()?.fabricante }}</td>
-            <td>{{ producto()?.lote }}</td>
-            <td>{{ producto()?.cantidad || '---' }}</td>
+
           </tr>
         </table>
         </div>
