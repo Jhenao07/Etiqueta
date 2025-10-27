@@ -8,8 +8,6 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
-
-
   "prettier": {
     "overrides": [
       {
@@ -22,7 +20,7 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^17.3.12",
+    "@angular/animations": "^20.3.3",
     "@angular/common": "^20.1.0",
     "@angular/compiler": "^20.1.0",
     "@angular/core": "^20.1.0",

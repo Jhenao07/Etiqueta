@@ -14,7 +14,6 @@ export interface labelProduct {
   storageColor: storageColor;
 }
 
-
 export interface hazards {
   hazardCode: string;
   hazardPhrase: string;

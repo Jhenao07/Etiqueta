@@ -30,7 +30,7 @@
               <strong>Código:</strong> {{ codeProduct() || '---' }}
             </div>
             <div class="col">
-              <strong>Color:</strong> {{ storageColor() || '---' }}
+              <strong>Color:</strong> {{ labelProduct()?.storageColor?.color || '---' }}
             </div>
           </div>
 
@@ -44,14 +44,25 @@
 
           </div>
 
-        <div class="col">
-          <h4>Indicaciones de peligro:</h4>
-          <p>{{labelProduct()?.hazardPhrase}}</p>
+
+
+       <div id="etiqueta-producto" class="etiqueta-producto compact">
+           <h4>Indicaciones de Peligro: </h4>
+          <div *ngIf="hazards()">
+            <div *ngFor="let hazard of hazards()">
+             <p> {{ hazard.hazardPhrase }} </p>
+            </div>
+          </div>
         </div>
 
-        <div class="col">
-          <h4>Consejos de prudencia</h4>
-          <p>{{ labelProduct()?.representativePhrase }}</p>
+         <div id="etiqueta-producto" class="etiqueta-producto compact">
+          <h4>Consejos de Prudencia:</h4>
+          <div *ngIf="hazards()">
+            <div *ngFor="let hazard of hazards()">
+             <p> {{ hazard.representativePhrase }} </p>
+            </div>
+          </div>
+
         </div>
 
         <table>

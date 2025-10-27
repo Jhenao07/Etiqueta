@@ -15,10 +15,9 @@ export class EtiquetaComponent {
     codeProduct = signal ('');
     labelProduct = signal<labelProduct | undefined>(undefined);
     storageColor = signal<storageColor | undefined>(undefined);
-    hazards = signal<hazards | undefined>(undefined);
+    hazards = signal<hazards[] | undefined>(undefined);
     spinner = signal(false);
     error = signal('');
-
 
 
   constructor(private EtiquetaService: EtiquetaService) {}
@@ -29,11 +28,13 @@ export class EtiquetaComponent {
 
         this.error.set ('');
         this.labelProduct.set (undefined);
+        this.hazards.set (undefined);
 
         setTimeout(() => {
           this.EtiquetaService.buscarPorCodigo(this.codeProduct()).subscribe({
             next: (data) => {
               this.labelProduct.set (data);
+                this.hazards.set(data?.hazards);
               this.spinner.set (false);
          },
             error: (err) => {

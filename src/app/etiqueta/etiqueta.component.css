@@ -167,7 +167,7 @@ h2{
 
 
 .etiqueta-producto p {
-  font-size: 1.1rem;
+  font-size: 0.9rem;
   color: rgba(231, 89, 6, 0.795);
   margin: 8px 0;
 }
@@ -267,6 +267,78 @@ button:hover {
     width: 60px;
     height: 60px;
   }
+}
+
+
+
+.etiqueta-producto.compact {
+  max-width: 520px;
+  padding: 12px;
+  font-size: 0.88rem;
+}
+
+.etiqueta-producto.compact .logo-etiqueta {
+  width: 80px;
+  height: 50px;
+}
+
+.etiqueta-producto .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.col {
+  flex: 1 1 45%;
+  min-width: 130px;
+  padding: 6px 8px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.col > div {
+  max-height: 140px;
+  overflow: auto;
+  padding-right: 6px;
+}
+
+.col p {
+  margin: 4px 0;
+  font-size: 0.82rem;
+  line-height: 1.05;
+  word-break: break-word;
+}
+
+.pictogramas, .proteccion {
+  gap: 10px;
+}
+
+.pictogramas img, .proteccion img {
+  width: 60px;
+  height: 60px;
+  padding: 6px;
+}
+
+.etiqueta table, .etiqueta th, .etiqueta td {
+  font-size: 0.82rem;
+}
+
+.buscador {
+  width: 220px;
+  padding: 8px 10px;
+  font-size: 16px;
+}
+
+button {
+  padding: 4px 8px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .etiqueta-producto.compact { padding: 10px; }
+  .col { flex-basis: 100%; }
 }
 
 
