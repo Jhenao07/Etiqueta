@@ -8,7 +8,7 @@ export interface labelProduct {
   manufacturer: string;
   warningPhrase: string;
   hazards: hazards[];
-  stickers: stickers[];
+  stikers: stickers[];
   hazardPhrase: string;
   representativePhrase: hazards;
   storageColor: storageColor;

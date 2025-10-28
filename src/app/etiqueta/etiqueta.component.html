@@ -1,88 +1,84 @@
-
 <div class="etiqueta-container">
   <h2>INSERTE ACÁ EL CÓDIGO DEL PRODUCTO INTERMEDIO</h2>
 
-    <div class="buscador">
+  <div class="buscador">
     <input type="text" [(ngModel)]="codeProduct" placeholder="Ingrese código" />
     <button (click)="buscarProducto()">Buscar</button>
-    </div>
-
-  @if (spinner()){
-
-  <div class="loader-dots">
-    <span></span><span></span><span></span>
   </div>
 
-  }@else{
-      <div class="No-encontrado">
-        {{ error() }}
-      </div>
+  @if (spinner()) {
+    <div class="loader-dots">
+      <span></span><span></span><span></span>
+    </div>
+  } @else {
+    <div class="No-encontrado">
+      {{ error() }}
+    </div>
 
-  <div id="etiqueta-producto" class="etiqueta-producto">
-          <div class="row">
-            <div class="encabezado">
-            <img
-              src="./assets/nuvant-logo.png"
-              alt="Logo"
-              class="logo-etiqueta"
-            />
-            <div class="col">
-              <strong>Código:</strong> {{ codeProduct() || '---' }}
-            </div>
-            <div class="col">
-              <strong>Color:</strong> {{ labelProduct()?.storageColor?.color || '---' }}
-            </div>
-          </div>
-
-          <h3>Identificación de la sustancia</h3>
-          <p>{{ labelProduct()?.nameProduct }}</p>
-           <h3>Elementos de protección personal</h3>
-          <div class="proteccion">
-          </div>
-          <h3>Pictogramas</h3>
-          <div class="pictogramas">
-
-          </div>
-
-
-
-       <div id="etiqueta-producto" class="etiqueta-producto compact">
-           <h4>Indicaciones de Peligro: </h4>
-          <div *ngIf="hazards()">
-            <div *ngFor="let hazard of hazards()">
-             <p> {{ hazard.hazardPhrase }} </p>
-            </div>
-          </div>
-        </div>
-
-         <div id="etiqueta-producto" class="etiqueta-producto compact">
-          <h4>Consejos de Prudencia:</h4>
-          <div *ngIf="hazards()">
-            <div *ngFor="let hazard of hazards()">
-             <p> {{ hazard.representativePhrase }} </p>
-            </div>
-          </div>
-
-        </div>
-
-        <table>
-          <tr>
-            <th>Palabra de advertencia: {{labelProduct()?.warningPhrase || ('---')}}</th>
-            <th>Datos del fabricante: {{labelProduct()?.manufacturer }}</th>
-            <th>LOTE</th>
-            <th>CANTIDAD</th>
-          </tr>
-          <tr>
-
-          </tr>
-        </table>
+    <div id="etiqueta-producto" class="etiqueta-producto">
+      <div class="encabezado">
+                 <img src="./assets/nuvant-logo.png" alt="Logo" class="logo-etiqueta" />
+            <div class="info-codigo">
+          <div><strong>Código:</strong> {{ codeProduct() || '---' }}</div>
+          <div><strong>Color:</strong> {{ labelProduct()?.storageColor?.color || '---' }}</div>
         </div>
       </div>
+
+      <div class="bloque-identificacion">
+        <h3>Identificación de la sustancia</h3>
+        <p>{{ labelProduct()?.nameProduct }}</p>
+      </div>
+
+      <div class="bloque-proteccion">
+        <h3>Elementos de protección personal</h3>
+        <div class="proteccion">
+          @for (img of protecciones(); track img) {
+            <img [src]="img" alt="protección" />
+          }
+        </div>
+      </div>
+
+      <div class="bloque-pictogramas">
+        <h3>Pictogramas</h3>
+        <div class="pictogramas">
+          @for (img of pictogramas(); track img) {
+            <img [src]="img" alt="pictograma" />
+          }
+        </div>
+      </div>
+
+      <div class="peligros-container">
+        <div class="peligro-bloque">
+          <h4>Indicaciones de peligro:</h4>
+          <div *ngIf="hazards()">
+            <div *ngFor="let hazard of hazards()">
+              <p>{{ hazard.hazardPhrase }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="peligro-bloque">
+          <h4>Consejos de prudencia:</h4>
+          <div *ngIf="hazards()">
+            <div *ngFor="let hazard of hazards()">
+              <p>{{ hazard.representativePhrase }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table class="tabla-final">
+        <tr>
+          <th>Palabra de advertencia: {{ labelProduct()?.warningPhrase || '---' }}</th>
+          <th>Datos del fabricante: {{ labelProduct()?.manufacturer }}</th>
+          <th>LOTE</th>
+          <th>CANTIDAD</th>
+        </tr>
+      </table>
+    </div>
   }
 
-    <div>
-      <button (click)="imprimirEtiqueta()"> Imprimir</button>
-    </div>
+  <div class="acciones">
+    <button class="button-imp" (click)="imprimirEtiqueta()">Imprimir</button>
+  </div>
 </div>
-
-

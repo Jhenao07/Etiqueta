@@ -8,6 +8,7 @@ import { labelProduct } from '../interface/labelProduct.interface';
   providedIn: 'root'
 })
 export class EtiquetaService {
+
   private apiUrl = 'https://ccwhqcbjae.execute-api.us-east-1.amazonaws.com/api/plumbing';
   constructor(private http: HttpClient) { }
 

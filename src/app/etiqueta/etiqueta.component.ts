@@ -20,6 +20,7 @@ export class EtiquetaComponent {
     error = signal('');
 
 
+
   constructor(private EtiquetaService: EtiquetaService) {}
 
     buscarProducto() {
@@ -45,8 +46,27 @@ export class EtiquetaComponent {
           });
         });
     }
+  pictogramas() {
+  const list = this.labelProduct()?.stikers
+    ?.filter(s => s.typeSticker === 'pictogram') || [];
 
+  return list.map(s =>
+    s.imageSticker.startsWith('data:image')
+      ? s.imageSticker
+      : `data:image/png;base64,${s.imageSticker}`
+  );
+}
 
+protecciones() {
+  const list = this.labelProduct()?.stikers
+    ?.filter(s => s.typeSticker === 'protection') || [];
+
+  return list.map(s =>
+    s.imageSticker.startsWith('data:image')
+      ? s.imageSticker
+      : `data:image/png;base64,${s.imageSticker}`
+  );
+}
     imprimirEtiqueta() {
 
       const etiquetaElement = document.getElementById('etiqueta-producto');
