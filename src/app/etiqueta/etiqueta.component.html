@@ -25,12 +25,12 @@
       </div>
 
       <div class="bloque-identificacion">
-        <h3>Identificación de la sustancia</h3>
-        <p>{{ labelProduct()?.nameProduct }}</p>
+        <h3>Identificación de la sustancia: {{ labelProduct()?.nameProduct }} </h3>
+        
       </div>
 
       <div class="bloque-proteccion">
-        <h3>Elementos de protección personal</h3>
+        <h3>Elementos de protección personal </h3>
         <div class="proteccion">
           @for (img of protecciones(); track img) {
             <img [src]="img" alt="protección" />
